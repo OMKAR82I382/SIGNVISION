@@ -49,6 +49,28 @@ Interpreter**, then press **F5** and pick **1. Run the app**.
 
 Hold a sign briefly to enter it. Lower your hand before repeating a letter.
 
+## Web version
+
+The `web` folder is a browser version that uses the same trained model. Hand
+tracking and recognition run in the visitor's browser, so the video never leaves
+their device. It needs internet to load, because the TensorFlow.js and MediaPipe
+libraries come from a CDN.
+
+Try it on your computer, then open <http://localhost:8000>:
+
+```powershell
+.\.venv\Scripts\python.exe -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+To put it on Vercel, import this repository and set **Root Directory** to `web`.
+It is a static site, so there is no build step.
+
+After training a new model, update the web copy:
+
+```powershell
+.\.venv\Scripts\python.exe src\export_web.py
+```
+
 ## Train with your own images
 
 The training photos are not included, for privacy. To train your own model,

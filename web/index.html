@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIGNVISION – hand signs to text</title>
+  <meta name="description" content="Spell words with hand signs for A–Z using your webcam. Your video stays on your device.">
+  <meta name="theme-color" content="#060b19">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23101c32'/><text x='16' y='23' font-family='sans-serif' font-weight='700' font-size='20' text-anchor='middle' fill='%2328e5fa'>S</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>SIGNVISION</h1>
+    <p>Spell words with hand signs. Your video stays on your device.</p>
+  </header>
+
+  <main>
+    <section class="camera" aria-label="Camera">
+      <div class="stage">
+        <canvas id="view" width="640" height="480" aria-label="Mirrored camera view with hand tracking"></canvas>
+        <p id="standby">Camera off</p>
+      </div>
+      <div class="bar">
+        <p id="status" role="status">Loading the recognition model…</p>
+        <button id="start" class="primary" data-action="start" disabled>Start camera</button>
+        <button id="stop" data-action="stop" hidden disabled>Stop camera</button>
+      </div>
+    </section>
+
+    <section class="text" aria-label="Text">
+      <div class="reading">
+        <span id="letter">–</span>
+        <span id="conf">No sign yet</span>
+      </div>
+
+      <h2>Current word</h2>
+      <p id="word">&nbsp;</p>
+
+      <h2>Sentence</h2>
+      <p id="sentence" class="empty" aria-live="polite">Your sentence appears here.</p>
+
+      <h2>Suggestions</h2>
+      <div class="grid">
+        <button data-choice="0" disabled>–</button>
+        <button data-choice="1" disabled>–</button>
+        <button data-choice="2" disabled>–</button>
+        <button data-choice="3" disabled>–</button>
+      </div>
+
+      <div class="grid actions">
+        <button data-action="space" disabled>Finish word</button>
+        <button data-action="delete" disabled>Delete letter</button>
+        <button data-action="read" disabled>Read aloud</button>
+        <button id="voice" data-action="voice" aria-pressed="false" disabled>Voice off</button>
+        <button class="wide" data-action="clear" disabled>Clear all</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Hold a sign still to enter it. Lower your hand before repeating a letter.</p>
+    <p class="keys">Keys: <kbd>Space</kbd> finish word, <kbd>Backspace</kbd> delete, <kbd>1</kbd>–<kbd>4</kbd> suggestions, <kbd>R</kbd> read, <kbd>V</kbd> voice, <kbd>C</kbd> clear, <kbd>S</kbd>/<kbd>X</kbd> start or stop the camera.</p>
+    <p>This recognises single still signs for A–Z and can be wrong. It does not understand full sign language.</p>
+  </footer>
+</body>
+</html>
