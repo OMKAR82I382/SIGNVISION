@@ -1,0 +1,91 @@
+SIGNVISION 3000 — REBUILD FROM ZERO
+==================================
+Windows 64-bit, Python 3.10 recommended. This is a local desktop application.
+The CNN model and dataset are NOT included: collect your own gesture images and
+train before running prediction. No claimed accuracy is supplied.
+
+1. Extract the ZIP. Open the SIGNVISION folder in VS Code.
+2. Open Terminal > New Terminal (PowerShell). Run each line separately:
+
+   py -3.10 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install --upgrade pip
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe -m tkinter
+
+   Close the little Tkinter test window. If 'py' is unavailable, replace
+   'py -3.10' with the full path to your Python 3.10 executable.
+   Use the virtual environment executable in every command; activation is optional.
+   In VS Code choose .venv\Scripts\python.exe as the Python interpreter.
+
+3. Capture your dataset:
+
+   .\.venv\Scripts\python.exe src/capture.py --count 100
+
+   Type a gesture label such as H (not a Python command) at the prompt.
+   Click camera window, press C to capture and Q to finish that gesture early.
+   The tool returns to the label prompt after 100 images or Q. Type EXIT to finish.
+   Start with H, E, L, O, I, for example. At least two classes with 10 valid
+   images each are required. Collect more before relying on results. Recommended:
+   three separate sessions of 100 images per class, changing angle, distance,
+   lighting and background. Keep the correct sign visible. The same label adds
+   new files without overwriting older images. Use a consistent sign language.
+   For a two-hand sign, both hands should be visible in every sample.
+   A-Z and 0-9 are optional target classes: collect each class you actually want.
+   SPACE, DELETE, CLEAR can also be captured, but keyboard controls already exist.
+   Static images cannot reliably capture signs whose meaning depends on movement
+   (e.g. ASL J and Z). A temporal model would be needed for those motions.
+
+4. Train the CNN:
+
+   .\.venv\Scripts\python.exe src/train.py
+
+   The model and exact labels are saved in models/. Results, training curves,
+   and confusion matrix are saved in reports/. Re-run training after changing
+   or adding gesture classes. If fewer than 3 capture sessions per class are
+   available, a random image split is used and may overestimate performance.
+
+5. Run the futuristic dashboard:
+
+   .\.venv\Scripts\python.exe src/predict.py
+
+   S = start camera, X = stop camera, Q/Esc = exit.
+   C = clear sentence, V = voice on/off, R = read the current sentence.
+   Space or Enter = commit word; Backspace/Delete = delete character.
+   F1-F4 or mouse click = choose a suggestion.
+   Hold a sign briefly; release your hand to enter the same letter again.
+   Voice reads completed words rather than individual letters; the Read button
+   reads the sentence even when automatic voice is off. Turning voice off clears
+   queued speech but the current utterance may finish.
+   Example: sign H, E, L, choose HELLO, then choose HOW ARE YOU.
+   Suggestions are rule-based/offline; no API, no LLM, no grammar guarantee.
+   Optional: add your own English words to words.txt, separated by whitespace.
+
+Troubleshooting:
+   Camera not found? Close other camera apps; try --camera 1 with capture/predict.
+   If installation fails, ensure Python 3.10 64-bit and a fresh virtual environment.
+   TensorFlow on Windows uses CPU for this configuration. Training may take time.
+   If VS Code reports missing imports, select the virtual environment interpreter.
+   If speech fails, check Windows sound and installed text-to-speech voices.
+   Keep both model and labels.json together. Never mix an old model with new labels.
+   Old grayscale image datasets may use different crops. Prefer fresh captures
+   with this version; its clean square crop includes both hands jointly.
+   Avoid sharing participant images without informed consent.
+
+Files:
+   src/common.py       shared paths and preprocessing
+   src/capture.py      webcam dataset creation
+   src/train.py        CNN training, evaluation, label mapping
+   src/predict.py      Tkinter dashboard and live recognition
+   src/suggestions.py  text composition and offline word/phrase suggestions
+   tests/              lightweight text-composition unit tests
+   dataset/images/     gesture class folders generated during capture
+   models/             model and labels generated during training
+   reports/            actual metrics and charts generated during training
+
+Run unit tests:
+   .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+Limitations: limited trained vocabulary, lighting/occlusion sensitivity, no full
+sign language grammar or motion understanding, and possible false predictions
+on unknown gestures. Confidence scores are not guaranteed accuracy. Camera,
+TensorFlow, and Windows speech require testing on your own computer.

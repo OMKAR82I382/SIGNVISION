@@ -1,0 +1,13 @@
+# Windows 64-bit / Python 3.10. Keep these versions together.
+numpy==1.26.4
+tensorflow==2.15.1
+mediapipe==0.10.21
+opencv-contrib-python==4.10.0.84
+protobuf==4.25.3
+jax==0.4.30
+jaxlib==0.4.30
+scipy==1.13.1
+scikit-learn==1.5.2
+matplotlib==3.9.2
+Pillow==10.4.0
+pyttsx3==2.98

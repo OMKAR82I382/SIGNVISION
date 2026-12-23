@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# VS Code settings that only apply to one computer
+.vscode/settings.json
+VSCODE_GUIDE.txt
+
+# Hand photos: kept private, they can show people's faces
+dataset/images/*
+!dataset/images/.gitkeep
+dataset/images-1/
